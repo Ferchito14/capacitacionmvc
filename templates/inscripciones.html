@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Inscripciones</h2>
+<a href="{{ url_for('inscripciones.nueva_inscripcion') }}" class="btn btn-primary mb-2">Nueva Inscripción</a>
+<table class="table table-bordered">
+<tr><th>ID</th><th>Estudiante</th><th>Curso</th><th>Fecha</th><th>Acciones</th></tr>
+{% for i in inscripciones %}
+<tr>
+<td>{{ i.id }}</td>
+<td>{{ i.estudiante }}</td>
+<td>{{ i.curso }}</td>
+<td>{{ i.fecha }}</td>
+<td>
+<a href="{{ url_for('inscripciones.eliminar_inscripcion', id=i.id) }}" class="btn btn-danger btn-sm">Eliminar</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

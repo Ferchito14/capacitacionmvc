@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>{% if estudiante %}Editar Estudiante{% else %}Nuevo Estudiante{% endif %}</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" name="nombre" class="form-control" value="{{ estudiante.nombre if estudiante }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Apellido</label>
+    <input type="text" name="apellido" class="form-control" value="{{ estudiante.apellido if estudiante }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Fecha de Nacimiento</label>
+    <input type="date" name="fecha_nacimiento" class="form-control" value="{{ estudiante.fecha_nacimiento if estudiante }}">
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+  <a href="{{ url_for('estudiantes.estudiantes') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

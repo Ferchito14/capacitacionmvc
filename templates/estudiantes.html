@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Estudiantes</h2>
+<a class="btn btn-primary mb-2" href="{{ url_for('estudiantes.nuevo_estudiante') }}">Nuevo Estudiante</a>
+<table class="table table-bordered">
+<tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Fecha Nac.</th><th>Acciones</th></tr>
+{% for e in estudiantes %}
+<tr>
+<td>{{ e.id }}</td>
+<td>{{ e.nombre }}</td>
+<td>{{ e.apellido }}</td>
+<td>{{ e.fecha_nacimiento or '' }}</td>
+<td>
+<a class="btn btn-warning btn-sm" href="{{ url_for('estudiantes.editar_estudiante', id=e.id) }}">Editar</a>
+<a class="btn btn-danger btn-sm" href="{{ url_for('estudiantes.eliminar_estudiante', id=e.id) }}">Eliminar</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
